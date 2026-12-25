@@ -66,7 +66,7 @@ export function ComparisonTable({ columns, sources }: { columns: Column[]; sourc
               </tr>
             )}
             {rows.map((row) => (
-              <tr key={row}>
+              <tr key={row} className={MAIN_ROWS.includes(row) ? undefined : "extra"}>
                 <th scope="row">{row}</th>
                 {columns.map((c) => (
                   <td key={c.variant_id} className={mark(c)}>

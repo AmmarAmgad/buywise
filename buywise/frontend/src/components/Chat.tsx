@@ -26,8 +26,12 @@ export function Chat({ messages, busy, steps, ready, onSend }: Props) {
   const [text, setText] = useState("");
   const end = useRef<HTMLDivElement>(null);
 
+  const opened = useRef(false);
+
   useEffect(() => {
-    end.current?.scrollIntoView({ block: "nearest" });
+    // Jump to the end when the chat opens, then glide to new messages (see styles.css).
+    end.current?.scrollIntoView({ block: "nearest", behavior: opened.current ? "auto" : "instant" });
+    opened.current = true;
   }, [messages, busy, steps]);
 
   function submit(event: FormEvent) {
@@ -80,7 +84,11 @@ export function Chat({ messages, busy, steps, ready, onSend }: Props) {
         {busy && (
           <div className="bubble buywise working">
             <span className="dot" aria-hidden="true" />
-            {steps.length ? `${steps.at(-1)!.agent}: ${steps.at(-1)!.title}` : "Reading your request"}
+            <span key={steps.length} className="status">
+              {steps.length
+                ? `${steps.at(-1)!.agent}: ${steps.at(-1)!.title}`
+                : "Reading your request"}
+            </span>
           </div>
         )}
         <div ref={end} />

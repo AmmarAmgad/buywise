@@ -10,6 +10,7 @@
   --on-teal: #0d1f1e;
   --deep-teal: #114b49;
   --chosen: #1b3635;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: dark;
 }
 
@@ -451,16 +452,12 @@ summary .small {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .dot {
-    animation: none;
-  }
-}
-
 /* Choose options */
 
 nav {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 4px;
   padding: 4px;
   border: 1px solid var(--line);
@@ -469,11 +466,26 @@ nav {
 }
 
 nav button {
+  position: relative;
   border-color: transparent;
 }
 
-nav button[aria-pressed="true"] {
+/* The teal background slides to the selected mode. */
+nav::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc(50% - 6px);
+  border-radius: 8px;
   background: var(--teal);
+  transition: transform 280ms var(--ease);
+}
+
+nav:has(button:last-child[aria-pressed="true"])::before {
+  transform: translateX(calc(100% + 4px));
+}
+
+nav button[aria-pressed="true"] {
   color: var(--on-teal);
 }
 
@@ -502,7 +514,8 @@ nav button[aria-pressed="true"] {
   padding-block: 32px;
 }
 
-.options form {
+.options form,
+.step {
   display: grid;
   gap: 30px;
 }
@@ -529,14 +542,29 @@ nav button[aria-pressed="true"] {
 }
 
 .progress li {
+  position: relative;
   padding-bottom: 6px;
   border-bottom: 3px solid var(--line);
   color: var(--muted);
 }
 
+.progress li::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -3px;
+  height: 3px;
+  background: var(--teal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms var(--ease);
+}
+
 .progress li.done {
-  border-color: var(--teal);
   color: var(--text);
+}
+
+.progress li.done::after {
+  transform: none;
 }
 
 .progress li[aria-current] {
@@ -643,5 +671,121 @@ nav button[aria-pressed="true"] {
   .options h1,
   .options-results h1 {
     font-size: 30px;
+  }
+}
+
+/* Motion */
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+
+a,
+button,
+textarea,
+.choice,
+.progress li,
+.field input,
+.field select {
+  transition:
+    color 160ms,
+    background-color 160ms,
+    border-color 160ms,
+    box-shadow 160ms,
+    opacity 160ms,
+    transform 160ms var(--ease);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.messages {
+  scroll-behavior: smooth;
+}
+
+.columns,
+.options,
+.options-results {
+  animation: fade 220ms ease-out;
+}
+
+.status {
+  animation: fade 300ms ease-out;
+}
+
+.bubble,
+.steps li {
+  animation: rise 320ms var(--ease);
+}
+
+.verdict,
+.verdict ~ section,
+.steps {
+  animation: rise 480ms var(--ease) backwards;
+}
+
+.verdict + section {
+  animation-delay: 90ms;
+}
+
+.verdict + section ~ section {
+  animation-delay: 180ms;
+}
+
+.extra {
+  animation: fade 320ms ease-out;
+}
+
+.step {
+  --from: 14px;
+  animation: slide 320ms var(--ease);
+}
+
+.step.back {
+  --from: -14px;
+}
+
+/* Browsers without these features open the panel at once. */
+.steps {
+  interpolate-size: allow-keywords;
+}
+
+.steps::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 320ms var(--ease),
+    content-visibility 320ms allow-discrete;
+}
+
+.steps[open]::details-content {
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::details-content {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }
