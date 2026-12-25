@@ -23,6 +23,7 @@ def plan(intent="recommend", **changes):
         "laptop_ids": [],
         "unknown_products": [],
         "unverifiable_wishes": [],
+        "asks_why": False,
         "question": "",
         "search_terms": ["memory"],
     }

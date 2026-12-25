@@ -37,6 +37,7 @@ class OrchestratorOutput(BaseModel):
     laptop_ids: list[str]
     unknown_products: list[str]
     unverifiable_wishes: list[str]
+    asks_why: bool
     question: str
     search_terms: list[str]
 
@@ -47,6 +48,7 @@ class Plan(BaseModel):
     laptop_ids: list[str] = []
     unknown_products: list[str] = []
     unverifiable_wishes: list[str] = []
+    asks_why: bool = False
     question: str = ""
     search_terms: list[str] = []
     ignored_rules: list[str] = []
@@ -76,6 +78,7 @@ Needs. Return the complete needs: start from "Current needs", then apply the lat
 laptop_ids: ids from the catalog for laptops they name or refer to ("the second one", "it"). If a named model has several versions, include every version. Empty otherwise.
 unknown_products: laptops they name that are not in the catalog.
 unverifiable_wishes: qualities the shopper literally asks for that specifications can't prove, such as "screen quality", "battery life", "durability", "comfort" or "quiet fans". Use the shopper's own words, two or three words each. Usually empty.
+asks_why: true only if they ask why an earlier result came out as it did, such as "why not the HP?".
 question: for intent fact, the question in one clear sentence. Otherwise empty.
 search_terms: two to four short terms to look up in specification sheets, such as "battery capacity", "memory slots", "ports" or "display". Never a quality such as "build quality".
 
@@ -135,6 +138,7 @@ def run_orchestrator(
         laptop_ids=[i for i in dict.fromkeys(output.laptop_ids) if i in known],
         unknown_products=output.unknown_products,
         unverifiable_wishes=wishes,
+        asks_why=output.asks_why,
         question=output.question or message,
         search_terms=output.search_terms[:4],
         ignored_rules=ignored,
