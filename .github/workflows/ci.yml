@@ -35,6 +35,11 @@ jobs:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: buywise/requirements*.txt
+      # The embedding model that ChromaDB downloads on first use.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/chroma
+          key: chroma-onnx-minilm-l6-v2
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
       - run: ruff format --check .
