@@ -1,0 +1,131 @@
+variant_id,attribute,value,unit,source_id,quote
+slim3-15iru8-i3-8-256,cpu,Intel Core i3-1315U,,2b-slim3-15iru8-i3,Intel® Core i3-1315U
+slim3-15iru8-i3-8-256,memory_gb,8,GB,2b-slim3-15iru8-i3,RAM: 8 GB
+slim3-15iru8-i3-8-256,storage_gb,256,GB,2b-slim3-15iru8-i3,Hard Disk Capacity: 256 GB
+slim3-15iru8-i3-8-256,gpu,Intel UHD Graphics,,2b-slim3-15iru8-i3,Graphics Card: Intel UHD Graphics
+slim3-15iru8-i3-8-256,screen_inches,15.6,inch,2b-slim3-15iru8-i3,Display Size: 15.6 inches
+slim3-15iru8-i3-8-256,resolution,1920x1080,,2b-slim3-15iru8-i3,FHD (1920x1080)
+slim3-15iru8-i3-8-256,cpu_speed,58.1,samples/min,blender-cpu,Intel Core i3-1315U: 58.1 samples per minute
+slim3-15iru8-i3-8-256,weight_kg,1.62,kg,psref-slim3-15iru8,Starting at 1.62 kg
+slim3-15iru8-i3-8-256,battery_wh,47,Wh,psref-slim3-15iru8,47Wh Rechargeable Li-ion Battery
+x1504va-c5-8-512,cpu,Intel Core 5 120U,,2b-vivobook-15-x1504va,Intel® Core™ 5 processor 120U
+x1504va-c5-8-512,memory_gb,8,GB,2b-vivobook-15-x1504va,RAM: 8 GB
+x1504va-c5-8-512,storage_gb,512,GB,2b-vivobook-15-x1504va,Hard Disk Capacity: 512 GB
+x1504va-c5-8-512,gpu,Intel Graphics,,2b-vivobook-15-x1504va,Graphics Card Details: Intel® Graphics
+x1504va-c5-8-512,screen_inches,15.6,inch,2b-vivobook-15-x1504va,Display Size: 15.6 inches
+x1504va-c5-8-512,resolution,1920x1080,,asus-x1504,"15.6-inch, FHD (1920 x 1080)"
+x1504va-c5-8-512,cpu_speed,87.3,samples/min,blender-cpu,Intel Core 5 120U: 87.3 samples per minute
+x1504va-c5-8-512,weight_kg,1.70,kg,asus-x1504,Column 2: 1.70 kg
+x1504va-c5-8-512,battery_wh,42,Wh,asus-x1504,Column 2: 42WHrs
+x1504va-c5-8-512,refresh_hz,60,Hz,asus-x1504,"Refresh Rate:60Hz, 250nits"
+x1504va-c5-8-512,brightness_nits,250,nits,asus-x1504,"Refresh Rate:60Hz, 250nits"
+slim3-14iwc11-c5-8-512,cpu,Intel Core 5 315,,2b-slim3-14iwc11,Intel® Core™ 5 315
+slim3-14iwc11-c5-8-512,memory_gb,8,GB,2b-slim3-14iwc11,RAM: 8 GB
+slim3-14iwc11-c5-8-512,storage_gb,512,GB,2b-slim3-14iwc11,Hard Disk Capacity: 512 GB
+slim3-14iwc11-c5-8-512,gpu,Intel Graphics,,2b-slim3-14iwc11,Graphics Card Details: Intel® Graphics
+slim3-14iwc11-c5-8-512,screen_inches,14,inch,2b-slim3-14iwc11,Display Size: 14 inches
+slim3-14iwc11-c5-8-512,resolution,1920x1200,,2b-slim3-14iwc11,WUXGA (1920x1200)
+fd0082ne-i5-16-512,cpu,Intel Core i5-1334U,,el-hp-fd0082ne,Intel® Core™ i5-1334U
+fd0082ne-i5-16-512,memory_gb,16,GB,el-hp-fd0082ne,RAM: 16 GB
+fd0082ne-i5-16-512,storage_gb,512,GB,el-hp-fd0082ne,Storage Details: 512 GB
+fd0082ne-i5-16-512,gpu,Intel Iris Xe Graphics,,el-hp-fd0082ne,Intel® Iris® Xe™ Graphics
+fd0082ne-i5-16-512,screen_inches,15.6,inch,el-hp-fd0082ne,(15.6 in) diagonal
+fd0082ne-i5-16-512,resolution,1920x1080,,el-hp-fd0082ne,Display Resolution: 1920 x 1080
+fd0082ne-i5-16-512,cpu_speed,62.5,samples/min,blender-cpu,Intel Core i5-1334U: 62.5 samples per minute
+fd0082ne-i5-16-512,weight_kg,1.6,kg,el-hp-fd0082ne,Weight: 1.6 kg
+fd0082ne-i5-16-512,battery_wh,41,Wh,el-hp-fd0082ne,41 Wh
+fd0082ne-i5-16-512,panel,IPS,,el-hp-fd0082ne,"FHD, IPS"
+fd0082ne-i5-16-512,brightness_nits,300,nits,el-hp-fd0082ne,300 nits
+x1607qa-x1-16-1tb,cpu,Qualcomm Snapdragon X X1-26-100,,asus-x1607q,Snapdragon® X X1 26 100
+x1607qa-x1-16-1tb,memory_gb,16,GB,2b-vivobook-16-x1607qa,RAM: 16 GB
+x1607qa-x1-16-1tb,storage_gb,1024,GB,2b-vivobook-16-x1607qa,1TB M.2 NVMe
+x1607qa-x1-16-1tb,gpu,Qualcomm Adreno,,2b-vivobook-16-x1607qa,Graphics Card Details: Qualcomm Adreno
+x1607qa-x1-16-1tb,screen_inches,16,inch,2b-vivobook-16-x1607qa,Display Size: 16 inches
+x1607qa-x1-16-1tb,resolution,1920x1200,,asus-x1607q,WUXGA (1920 x 1200)
+x1607qa-x1-16-1tb,cpu_speed,168.6,samples/min,blender-cpu,Qualcomm Snapdragon X X1-26-100: 168.6 samples per minute
+x1607qa-x1-16-1tb,weight_kg,1.88,kg,asus-x1607q,1.88 kg
+x1607qa-x1-16-1tb,battery_wh,50,Wh,asus-x1607q,50WHrs
+x1607qa-x1-16-1tb,panel,IPS-level,,asus-x1607q,IPS-level Panel
+x1607qa-x1-16-1tb,refresh_hz,60,Hz,asus-x1607q,Refresh Rate:60Hz
+x1607qa-x1-16-1tb,brightness_nits,300,nits,asus-x1607q,300nits
+slim3-15irh10-i5-16-512,cpu,Intel Core i5-13420H,,el-slim3-15irh10-i5,Intel Core™ i5-13420H
+slim3-15irh10-i5-16-512,memory_gb,16,GB,el-slim3-15irh10-i5,RAM: 1x 16GB
+slim3-15irh10-i5-16-512,storage_gb,512,GB,el-slim3-15irh10-i5,Storage Details: 512GB
+slim3-15irh10-i5-16-512,gpu,Intel UHD Graphics,,el-slim3-15irh10-i5,Intel® UHD™ Graphics
+slim3-15irh10-i5-16-512,screen_inches,15.3,inch,el-slim3-15irh10-i5,"Display: 15.3"""
+slim3-15irh10-i5-16-512,resolution,1920x1200,,el-slim3-15irh10-i5,Display Resolution: 1920x1200
+slim3-15irh10-i5-16-512,cpu_speed,120.5,samples/min,blender-cpu,Intel Core i5-13420H: 120.5 samples per minute
+slim3-15irh10-i5-16-512,weight_kg,1.59,kg,el-slim3-15irh10-i5,1.59 kg
+slim3-15irh10-i5-16-512,battery_wh,50,Wh,el-slim3-15irh10-i5,Battery: 50Wh
+slim3-15irh10-i5-16-512,panel,IPS,,el-slim3-15irh10-i5,(1920x1200) IPS 300nits
+slim3-15irh10-i5-16-512,refresh_hz,60,Hz,el-slim3-15irh10-i5,Display Refresh Rate: 60 Hz
+slim3-15irh10-i5-16-512,brightness_nits,300,nits,el-slim3-15irh10-i5,IPS 300nits
+slim3-15irh10-i7-16-512,cpu,Intel Core i7-13620H,,el-slim3-15irh10-i7,Intel Core™ i7-13620H
+slim3-15irh10-i7-16-512,memory_gb,16,GB,el-slim3-15irh10-i7,RAM: 1x 16GB
+slim3-15irh10-i7-16-512,storage_gb,512,GB,el-slim3-15irh10-i7,Storage Details: 512GB
+slim3-15irh10-i7-16-512,gpu,Intel UHD Graphics,,el-slim3-15irh10-i7,Intel® UHD™ Graphics
+slim3-15irh10-i7-16-512,screen_inches,15.3,inch,el-slim3-15irh10-i7,"Display: 15.3"""
+slim3-15irh10-i7-16-512,resolution,1920x1200,,el-slim3-15irh10-i7,Display Resolution: 1920x1200
+slim3-15irh10-i7-16-512,cpu_speed,169.4,samples/min,blender-cpu,Intel Core i7-13620H: 169.4 samples per minute
+slim3-15irh10-i7-16-512,weight_kg,1.59,kg,el-slim3-15irh10-i7,1.59 kg
+slim3-15irh10-i7-16-512,battery_wh,50,Wh,el-slim3-15irh10-i7,Battery: 50Wh
+slim3-15irh10-i7-16-512,panel,IPS,,el-slim3-15irh10-i7,(1920x1200) IPS 300nits
+slim3-15irh10-i7-16-512,refresh_hz,60,Hz,el-slim3-15irh10-i7,Display Refresh Rate: 60 Hz
+slim3-15irh10-i7-16-512,brightness_nits,300,nits,el-slim3-15irh10-i7,IPS 300nits
+fd1052ne-u7-16-512,cpu,Intel Core Ultra 7 155H,,el-hp-fd1052ne,Intel® Core™ Ultra 7 155H
+fd1052ne-u7-16-512,memory_gb,16,GB,el-hp-fd1052ne,RAM: 16 GB
+fd1052ne-u7-16-512,storage_gb,512,GB,el-hp-fd1052ne,Storage Details: 512 GB
+fd1052ne-u7-16-512,gpu,Intel Arc Graphics,,el-hp-fd1052ne,Intel® Arc™ Graphics
+fd1052ne-u7-16-512,screen_inches,15.6,inch,el-hp-fd1052ne,(15.6 in) diagonal
+fd1052ne-u7-16-512,resolution,1920x1080,,el-hp-fd1052ne,Display Resolution: 1920 x 1080
+fd1052ne-u7-16-512,cpu_speed,161.8,samples/min,blender-cpu,Intel Core Ultra 7 155H: 161.8 samples per minute
+fd1052ne-u7-16-512,weight_kg,1.59,kg,el-hp-fd1052ne,Weight: 1.59 kg
+fd1052ne-u7-16-512,battery_wh,41,Wh,el-hp-fd1052ne,41 Wh
+fd1052ne-u7-16-512,panel,IPS,,el-hp-fd1052ne,"FHD, IPS"
+fd1052ne-u7-16-512,refresh_hz,60,Hz,el-hp-fd1052ne,Display Refresh Rate: 60 Hz
+fd1052ne-u7-16-512,brightness_nits,300,nits,el-hp-fd1052ne,300 nits
+s3407ca-u5-16-512,cpu,Intel Core Ultra 5 225H,,2b-vivobook-s14-s3407ca,Intel® Core™ Ultra 5 Processor 225H
+s3407ca-u5-16-512,memory_gb,16,GB,2b-vivobook-s14-s3407ca,RAM: 16 GB
+s3407ca-u5-16-512,storage_gb,512,GB,2b-vivobook-s14-s3407ca,Hard Disk Capacity: 512 GB
+s3407ca-u5-16-512,gpu,Intel Graphics,,2b-vivobook-s14-s3407ca,Graphics Card Details: Intel® Graphics
+s3407ca-u5-16-512,screen_inches,14,inch,2b-vivobook-s14-s3407ca,Display Size: 14 inches
+s3407ca-u5-16-512,resolution,1920x1200,,asus-s3407,WUXGA (1920 x 1200)
+s3407ca-u5-16-512,cpu_speed,200.4,samples/min,blender-cpu,Intel Core Ultra 5 225H: 200.4 samples per minute
+s3407ca-u5-16-512,weight_kg,1.40,kg,asus-s3407,Column 2: 1.40 kg
+s3407ca-u5-16-512,battery_wh,70,Wh,asus-s3407,Column 2: 70WHrs
+s3407ca-u5-16-512,refresh_hz,60,Hz,2b-vivobook-s14-s3407ca,WUXGA 60Hz
+s3407ca-u5-16-512,brightness_nits,300,nits,asus-s3407,"Refresh Rate:60Hz, 300nits"
+e14g7-u7-16-512,cpu,Intel Core Ultra 7 256V,,el-e14-gen7,Intel Core™ Ultra 7 256V
+e14g7-u7-16-512,memory_gb,16,GB,el-e14-gen7,RAM: 16GB
+e14g7-u7-16-512,storage_gb,512,GB,el-e14-gen7,Storage Details: 512GB
+e14g7-u7-16-512,gpu,Intel Arc Graphics 140V,,el-e14-gen7,Intel Arc Graphics 140V
+e14g7-u7-16-512,screen_inches,14,inch,el-e14-gen7,"Display: 14"""
+e14g7-u7-16-512,resolution,1920x1200,,el-e14-gen7,Display Resolution: 1920x1200
+e14g7-u7-16-512,cpu_speed,112.2,samples/min,blender-cpu,Intel Core Ultra 7 256V: 112.2 samples per minute
+e14g7-u7-16-512,weight_kg,1.32,kg,el-e14-gen7,1.32 kg
+e14g7-u7-16-512,battery_wh,48,Wh,el-e14-gen7,Battery: 48Wh
+e14g7-u7-16-512,panel,IPS,,el-e14-gen7,(1920x1200) IPS
+e14g7-u7-16-512,refresh_hz,60,Hz,el-e14-gen7,Display Refresh Rate: 60 Hz
+e14g7-u7-16-512,brightness_nits,300,nits,el-e14-gen7,300nits
+ux3405ca-u7-16-512,cpu,Intel Core Ultra 7 255H,,2b-zenbook-14-ux3405ca,Intel® Core™ Ultra 7 Processor 255H
+ux3405ca-u7-16-512,memory_gb,16,GB,2b-zenbook-14-ux3405ca,RAM: 16 GB
+ux3405ca-u7-16-512,storage_gb,512,GB,2b-zenbook-14-ux3405ca,Hard Disk Capacity: 512 GB
+ux3405ca-u7-16-512,gpu,Intel Arc Graphics,,2b-zenbook-14-ux3405ca,Intel® Arc™ Graphics
+ux3405ca-u7-16-512,screen_inches,14,inch,2b-zenbook-14-ux3405ca,Display Size: 14 inches
+ux3405ca-u7-16-512,resolution,2880x1800,,asus-ux3405,3K (2880 x 1800) OLED
+ux3405ca-u7-16-512,cpu_speed,212.5,samples/min,blender-cpu,Intel Core Ultra 7 255H: 212.5 samples per minute
+ux3405ca-u7-16-512,battery_wh,75,Wh,asus-ux3405,Column 2: 75WHrs
+ux3405ca-u7-16-512,panel,OLED,,2b-zenbook-14-ux3405ca,3K OLED Touch
+ux3405ca-u7-16-512,refresh_hz,120,Hz,asus-ux3405,"3K (2880 x 1800) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:120Hz"
+loq15ahp9-r7-16-512,cpu,AMD Ryzen 7 7445HS,,el-loq-15ahp9,AMD Ryzen™ 7 7445HS
+loq15ahp9-r7-16-512,memory_gb,16,GB,el-loq-15ahp9,RAM: 1x 16GB
+loq15ahp9-r7-16-512,storage_gb,512,GB,el-loq-15ahp9,Storage Details: 512GB
+loq15ahp9-r7-16-512,gpu,NVIDIA GeForce RTX 3050,,el-loq-15ahp9,Nvidia® GeForce® RTX™ 3050
+loq15ahp9-r7-16-512,screen_inches,15.6,inch,el-loq-15ahp9,"Display: 15.6"""
+loq15ahp9-r7-16-512,resolution,1920x1080,,el-loq-15ahp9,Display Resolution: 1920x1080
+loq15ahp9-r7-16-512,cpu_speed,134.4,samples/min,blender-cpu,AMD Ryzen 7 7445HS: 134.4 samples per minute
+loq15ahp9-r7-16-512,weight_kg,2.38,kg,el-loq-15ahp9,2.38 kg
+loq15ahp9-r7-16-512,battery_wh,60,Wh,el-loq-15ahp9,Battery: 60Wh
+loq15ahp9-r7-16-512,panel,IPS,,el-loq-15ahp9,(1920x1080) IPS
+loq15ahp9-r7-16-512,refresh_hz,144,Hz,el-loq-15ahp9,Display Refresh Rate: 144 Hz
+loq15ahp9-r7-16-512,brightness_nits,300,nits,el-loq-15ahp9,300nits
