@@ -1,0 +1,5 @@
+variant_id,store,price_egp,stock,warranty,warranty_months,os,part_number,url,checked,source_id
+alpha,Store A,38000,in_stock,local,24,Windows 11,,https://example.com/alpha-a,2026-12-25,alpha-a
+beta,Store A,36000,in_stock,local,24,Windows 11,,https://example.com/beta-a,2026-12-25,beta-a
+beta,Store B,41500,in_stock,local,24,Windows 11,,https://example.com/beta-b,2026-12-25,beta-b
+gamma,Store B,72000,in_stock,local,24,Windows 11,,https://example.com/gamma-b,2026-12-25,gamma-b

@@ -1,7 +1,9 @@
 from datetime import date
+from pathlib import Path
 
 import pytest
-from app.data.build import connect, fill
+from app.config import CHROMA_DIR
+from app.data.build import connect, ensure_built, fill
 from app.data.catalog import read_catalog
 from app.tools.documents import index_documents, open_store
 from app.tools.products import load_laptops
@@ -28,7 +30,18 @@ def by_id(laptops):
 
 
 @pytest.fixture(scope="session")
-def store(db):
+def store():
+    """The app's own index. It is rebuilt only when the data has changed."""
+    ensure_built()
+    return open_store(CHROMA_DIR)
+
+
+@pytest.fixture(scope="session")
+def synthetic():
+    """The invented catalog used by tests 6 and 8, with its document index."""
+    connection = connect(":memory:")
+    fill(connection, read_catalog(Path(__file__).parent / "synthetic" / "data"))
     client = open_store(None)
-    index_documents(db, client)
-    return client
+    index_documents(connection, client, "synthetic")
+    yield connection, client
+    connection.close()

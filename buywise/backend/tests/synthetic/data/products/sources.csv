@@ -1,0 +1,8 @@
+source_id,url,title,publisher,retrieved,type,product_id
+alpha-sheet,https://example.com/alpha-sheet,Testa Alpha 14 specifications (synthetic),Testa,2026-12-25,manufacturer,testa-alpha
+alpha-a,https://example.com/alpha-a,Testa Alpha 14 at Store A (synthetic),Store A,2026-12-25,store,testa-alpha
+beta-sheet,https://example.com/beta-sheet,Testa Beta 15 specifications (synthetic),Testa,2026-12-25,manufacturer,testa-beta
+beta-a,https://example.com/beta-a,Testa Beta 15 at Store A (synthetic),Store A,2026-12-25,store,testa-beta
+beta-b,https://example.com/beta-b,Testa Beta 15 at Store B (synthetic),Store B,2026-12-25,store,testa-beta
+gamma-sheet,https://example.com/gamma-sheet,Testa Gamma 16 specifications (synthetic),Testa,2026-12-25,manufacturer,testa-gamma
+gamma-b,https://example.com/gamma-b,Testa Gamma 16 at Store B (synthetic),Store B,2026-12-25,store,testa-gamma

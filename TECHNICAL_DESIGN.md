@@ -40,8 +40,8 @@ All agents return to the Orchestrator. They never call each other.
 
 | Agent | LLM does | Code does | Output |
 |---|---|---|---|
-| Orchestrator | Reads the request, picks the intent, turns priorities into importance levels | Routing and the 2-revision limit | `UserProfile`, `Plan` |
-| Research | Chooses search terms, picks relevant passages | Catalog filters, document search, freshness and conflict flags | `EvidencePack` |
+| Orchestrator | Reads the request, picks the intent and search terms, turns priorities into importance levels | Routing and the 2-revision limit | `UserProfile`, `Plan` |
+| Research | Picks the relevant evidence, or answers a fact question | Catalog filters, document search, freshness and conflict flags | `EvidencePack` |
 | Comparison | Explains strengths and trade-offs | Must-have checks, scores, price differences | `ComparisonResult` |
 | Decision & Critic | Challenges the comparison, gives the verdict or asks for a revision | None: its verdict is checked separately by code | `Decision` |
 
@@ -124,7 +124,7 @@ BuyWise never buys anything, so there is no approval step in the MVP.
 ## 8. Gemini free tier
 
 - Main model: `gemini-3.5-flash-lite`, used by the Orchestrator, Research and Comparison agents.
-- Critic: `gemini-3.8-flash`, falling back to `gemini-3.5-flash-lite` when its limit is reached. The model used is recorded with each result.
+- Critic: `gemini-3.8-flash`, falling back to `gemini-3.5-flash-lite` when its limit is reached or it is busy for more than 25 seconds. The model used is recorded with each result.
 - Google's documentation lists both as stable and free. Model names live in configuration.
 
 | Model | Requests per minute | Requests per day | Input tokens per minute |

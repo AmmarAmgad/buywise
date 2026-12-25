@@ -2,9 +2,12 @@ import pytest
 from app.models import Claim
 from app.tools.claims import CitedFact, validate_claims
 
-NAMES = ["Lenovo IdeaPad Slim 3 15IRH10", "Intel Core i5-13420H", "Intel Core Ultra 7 155H"]
+NAMES = ["Lenovo IdeaPad Slim 3 15IRH10"]
+PARTS = ["Intel Core i5-13420H", "Intel Core Ultra 7 155H"]
 FACTS = {
-    "S1": CitedFact(fact_id="S1", variant_id="a", text="memory 16 GB", numbers=[(16, "GB")]),
+    "S1": CitedFact(
+        fact_id="S1", variant_id="a", text="memory 16 GB", numbers=[(16, "GB")], names=PARTS
+    ),
     "S2": CitedFact(fact_id="S2", variant_id="a", text="weight 1.59 kg", numbers=[(1.59, "kg")]),
     "S3": CitedFact(fact_id="S3", variant_id="b", text="storage 1 TB", numbers=[(1024, "GB")]),
     "P1": CitedFact(fact_id="P1", variant_id="a", text="price", numbers=[(42999, "EGP")]),
@@ -48,6 +51,7 @@ def test_supported_claims_are_kept(text, ids):
         ("It costs 41,999 EGP.", ["P1"], "41999 is not in the cited source"),
         ("It has a 144Hz screen.", ["S1"], "144 is not in the cited source"),
         ("Great laptop.", [], "no source given"),
+        ("Long battery life.", ["S1"], "'battery life' can't be proven from the cited source"),
         ("It has 16 GB.", ["S1", "S77"], "cites a source that does not exist"),
         ("The resolution is 2560x1600.", ["S4"], "2560 is not in the cited source"),
         ("It uses an i7-13620H.", ["S1"], "13620 is not in the cited source"),
