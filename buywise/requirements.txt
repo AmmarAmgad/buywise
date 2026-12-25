@@ -3,4 +3,6 @@ fastapi==0.168.5
 google-genai==3.12.0
 pydantic==2.14.4
 python-dotenv==1.2.4
+# ChromaDB 1.5.9 does not work with tokenizers 1.0.
+tokenizers==0.23.3
 uvicorn==0.58.0

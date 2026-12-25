@@ -1,12 +1,13 @@
-"""Build the SQLite database from the checked CSV files and documents.
+"""Build the SQLite database and the document index from the checked files.
 
 Run `python -m app.data.build` from the backend folder.
 """
 
+import hashlib
 import sqlite3
 from pathlib import Path
 
-from app.config import DATA_DIR, DB_PATH
+from app.config import CHROMA_DIR, DATA_DIR, DB_PATH
 from app.data.catalog import Catalog, read_catalog, validate
 from app.data.chunker import split_document
 
@@ -72,5 +73,34 @@ def build(data_dir: Path = DATA_DIR, db_path: Path = DB_PATH) -> Path:
     return db_path
 
 
+def fingerprint(data_dir: Path = DATA_DIR) -> str:
+    """Changes whenever a data file, or the code that prepares it, changes."""
+    digest = hashlib.sha256()
+    code = Path(__file__).parent
+    files = [*sorted(data_dir.rglob("*.csv")), *sorted(data_dir.rglob("*.md"))]
+    for path in [*files, code / "chunker.py", code.parent / "tools" / "documents.py", SCHEMA]:
+        digest.update(path.name.encode())
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
+def ensure_built() -> bool:
+    """Rebuild the database and document index if the data changed. True if rebuilt."""
+    from app.tools.documents import index_documents, open_store
+
+    marker = CHROMA_DIR / "fingerprint.txt"
+    current = fingerprint()
+    if DB_PATH.exists() and marker.exists() and marker.read_text() == current:
+        return False
+    marker.unlink(missing_ok=True)
+    connection = connect(build())
+    try:
+        index_documents(connection, open_store(CHROMA_DIR))
+    finally:
+        connection.close()
+    marker.write_text(current)
+    return True
+
+
 if __name__ == "__main__":
-    print("Built", build())
+    print("Built" if ensure_built() else "Already up to date")
