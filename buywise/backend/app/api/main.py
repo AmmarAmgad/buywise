@@ -6,6 +6,7 @@ import threading
 from collections.abc import Callable, Iterator
 from contextlib import asynccontextmanager
 from datetime import date
+from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import StreamingResponse
@@ -18,12 +19,13 @@ from app.config import CHROMA_DIR, DB_PATH, FRONTEND_DIR, LLM_CACHE_PATH
 from app.data.build import connect, ensure_built
 from app.graph.result import Answer, Step
 from app.graph.workflow import Workflow
-from app.models import Laptop
+from app.models import Laptop, Rule, UserProfile
 from app.tools.documents import open_store, search_documents
 from app.tools.products import load_laptops
 
 log = logging.getLogger("buywise.api")
 
+BUSY = "Wait for the current answer to finish."
 UNEXPECTED = "Something went wrong while preparing the answer. Please try again."
 
 
@@ -36,6 +38,17 @@ class Message(BaseModel):
         if not value.strip():
             raise ValueError("Write a message first")
         return value.strip()
+
+
+ShortText = Annotated[str, Field(min_length=1, max_length=100)]
+
+
+class ProfileInput(UserProfile):
+    """Needs from the form. The text goes into prompts, so its size is limited."""
+
+    uses: list[ShortText] = Field(default=[], max_length=10)
+    must_haves: list[Rule] = Field(default=[], max_length=15)
+    avoid: list[ShortText] = Field(default=[], max_length=10)
 
 
 class SessionInfo(BaseModel):
@@ -97,7 +110,7 @@ def create_app(llm: LLM | None = None, today: date | None = None) -> FastAPI:
 
     def respond(session: Session, work: Callable[[Workflow], Answer]) -> StreamingResponse:
         if not session.busy.acquire(blocking=False):
-            raise HTTPException(409, "Wait for the current answer to finish.")
+            raise HTTPException(409, BUSY)
 
         def job(on_step: Callable[[Step], None]) -> Answer:
             connection = connect(DB_PATH)
@@ -126,13 +139,26 @@ def create_app(llm: LLM | None = None, today: date | None = None) -> FastAPI:
             answer = workflow.answer(
                 message.text, list(session.history), session.profile, session.recommended
             )
-            if answer.kind != "error":
-                session.profile = answer.profile
-                if answer.decision:
-                    session.recommended = next(
-                        (c.variant_id for c in answer.columns if c.chosen), None
-                    )
-                session.history += [("shopper", message.text), ("buywise", answer.text)]
+            session.remember(message.text, answer)
+            return answer
+
+        return respond(session, work)
+
+    @app.put("/api/sessions/{session_id}/profile")
+    def save_profile(session_id: str, profile: ProfileInput) -> UserProfile:
+        session = find_session(session_id)
+        if session.busy.locked():
+            raise HTTPException(409, BUSY)
+        session.profile = UserProfile(**profile.model_dump())
+        return session.profile
+
+    @app.post("/api/sessions/{session_id}/recommendation")
+    def recommend(session_id: str) -> StreamingResponse:
+        session = find_session(session_id)
+
+        def work(workflow: Workflow) -> Answer:
+            answer = workflow.recommend(session.profile)
+            session.remember("Recommend a laptop for the needs I chose.", answer)
             return answer
 
         return respond(session, work)

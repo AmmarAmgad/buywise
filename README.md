@@ -24,7 +24,7 @@ The app opens at http://127.0.0.1:8000. The first start installs the packages an
 
 ## Demo script
 
-Start the app a few minutes early and ask both questions once. Repeating the same question reuses the saved reply, so it is quick and uses no quota.
+Start the app a few minutes early and go through the steps once. The first answer can take a minute if a Gemini model is busy. Repeating the same questions in the same order reuses the saved replies, so it is quick and uses no quota.
 
 1. **Good case.** Select the first example, a laptop for programming and light video editing for about 40,000 EGP. Point out:
    - the verdict, the compromise, and the source link beside each fact
@@ -32,7 +32,8 @@ Start the app a few minutes early and ask both questions once. Repeating the sam
    - **How this was decided**, which lists what each agent and each code check did
 2. **Follow-up.** Ask "Why not the HP 15-fd0082ne? It's cheaper." The answer compares both laptops with numbers.
 3. **Handled failure.** Ask "How many hours does the battery of the HP 15-fd1052ne last?" Our sources don't say, so BuyWise says it can't verify it instead of guessing.
-4. **Backup.** Show a document that tries to give the agents orders. It is excluded and logged. This replays the recorded run of test 6, so it works without internet or quota. From the `buywise` folder:
+4. **Choose options.** Select **Edit needs**. The form already holds the needs from the chat. Change one and select **See results**.
+5. **Backup.** Show a document that tries to give the agents orders. It is excluded and logged. This replays the recorded run of test 6, so it works without internet or quota. From the `buywise` folder:
 
 ```powershell
 $env:PYTHONPATH = "backend"

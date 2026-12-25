@@ -456,3 +456,192 @@ summary .small {
     animation: none;
   }
 }
+
+/* Choose options */
+
+nav {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--page);
+}
+
+nav button {
+  border-color: transparent;
+}
+
+nav button[aria-pressed="true"] {
+  background: var(--teal);
+  color: var(--on-teal);
+}
+
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.options,
+.options-results {
+  flex: 1;
+  /* Centred with padding, so the scrollbar stays at the edge of the window. */
+  padding-inline: max(28px, calc((100% - var(--content)) / 2));
+}
+
+.options {
+  --content: 804px;
+  padding-block: 44px;
+  gap: 30px;
+}
+
+.options-results {
+  --content: 1080px;
+  padding-block: 32px;
+}
+
+.options form {
+  display: grid;
+  gap: 30px;
+}
+
+.options h1,
+.options-results h1 {
+  font-size: 38px;
+}
+
+.options h1:focus {
+  outline: none;
+}
+
+.options h1 + p {
+  margin-top: 8px;
+}
+
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.progress li {
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--line);
+  color: var(--muted);
+}
+
+.progress li.done {
+  border-color: var(--teal);
+  color: var(--text);
+}
+
+.progress li[aria-current] {
+  font-weight: 700;
+}
+
+.stack {
+  display: grid;
+  gap: 20px;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.options .choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  margin: 0;
+  padding: 8px 16px;
+  border: 1px solid var(--input-line);
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--teal);
+  background: var(--chosen);
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+
+.options .choice:has(input:disabled) {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--muted);
+  cursor: default;
+}
+
+.choice:has(input:focus-visible) {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.choice input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  outline: none;
+  accent-color: var(--teal);
+}
+
+.choice .small {
+  display: block;
+  font-weight: 400;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--input-line);
+  border-radius: 8px;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+}
+
+.field {
+  max-width: 420px;
+}
+
+.so-far {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  padding: 18px 20px;
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.so-far h2 {
+  font-size: 16px;
+}
+
+.so-far button {
+  margin-top: 10px;
+}
+
+@media (max-width: 900px) {
+  .options,
+  .options-results {
+    padding-inline: 16px;
+  }
+
+  .options h1,
+  .options-results h1 {
+    font-size: 30px;
+  }
+}

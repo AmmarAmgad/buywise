@@ -9,12 +9,13 @@ interface Props {
   recommendation?: Answer;
   steps: Step[];
   busy: boolean;
+  onEdit: () => void;
 }
 
-export function Results({ profile, recommendation, steps, busy }: Props) {
+export function Results({ profile, recommendation, steps, busy, onEdit }: Props) {
   return (
     <main>
-      {profile && <Needs profile={profile} />}
+      {profile && <Needs profile={profile} onEdit={onEdit} />}
       {recommendation ? (
         <Recommendation answer={recommendation} />
       ) : (
@@ -25,7 +26,7 @@ export function Results({ profile, recommendation, steps, busy }: Props) {
   );
 }
 
-function Needs({ profile }: { profile: Profile }) {
+export function Needs({ profile, onEdit }: { profile: Profile; onEdit: () => void }) {
   const priorities = Object.keys(profile.priorities) as Criterion[];
   const items = [
     ["Budget", budgetText(profile)],
@@ -36,7 +37,12 @@ function Needs({ profile }: { profile: Profile }) {
   if (profile.avoid.length) items.push(["Avoid", profile.avoid.join(", ")]);
   return (
     <section>
-      <h2>Your needs</h2>
+      <div className="between">
+        <h2>Your needs</h2>
+        <button type="button" onClick={onEdit}>
+          Edit needs
+        </button>
+      </div>
       <dl className="needs">
         {items.map(([name, value]) => (
           <div key={name}>
@@ -49,7 +55,7 @@ function Needs({ profile }: { profile: Profile }) {
   );
 }
 
-function Recommendation({ answer }: { answer: Answer }) {
+export function Recommendation({ answer }: { answer: Answer }) {
   const { decision, columns, sources, conflicts, gaps } = answer;
   if (!decision) return null;
   const buying = decision.verdict === "buy" || decision.verdict === "buy_alternative";

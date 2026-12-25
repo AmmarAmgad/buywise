@@ -115,6 +115,57 @@ def test_unexpected_failure_hides_details(client, llm):
     assert answer["kind"] == "error" and "secret" not in answer["text"]
 
 
+OPTIONS = {
+    "category": "laptop",
+    "budget_egp": 40_000,
+    "uses": ["Programming"],
+    "must_haves": [{"attribute": "memory_gb", "op": ">=", "value": "16"}],
+    "priorities": {"speed": "high"},
+}
+
+
+def test_options_are_shared_with_the_chat(client, llm):
+    session = start(client)
+    saved = client.put(f"/api/sessions/{session}/profile", json=OPTIONS)
+    assert saved.json()["budget_egp"] == 40_000
+    llm.inner = RecordedLLM([RESEARCH, COMPARISON, critic()])
+    response = client.post(f"/api/sessions/{session}/recommendation")
+    answer = json.loads(response.text.splitlines()[-1])["answer"]
+    assert answer["decision"]["verdict"] == "buy"
+
+    why = plan("fact", laptop_ids=["fd1052ne-u7-16-512"], asks_why=True)
+    reply = {"answered": False, "claims": [], "not_found": []}
+    recorded = RecordedLLM([why, {"role": "research", "reply": reply}])
+    llm.inner = recorded
+    send(client, session, "Why not the other HP?")
+    assert '"budget_egp": 40000' in recorded.prompts[0][1]
+    assert "We recommended the HP 15-fd0082ne" in recorded.prompts[1][1]
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"budget_egp": 0},
+        {"category": "phone"},
+        {"uses": ["x" * 101]},
+        {"must_haves": [{"attribute": "memory_gb", "op": ">=", "value": "lots"}]},
+        {"priorities": {"beauty": "high"}},
+    ],
+)
+def test_bad_options_are_rejected(client, change):
+    url = f"/api/sessions/{start(client)}/profile"
+    assert client.put(url, json={**OPTIONS, **change}).status_code == 422
+
+
+def test_incomplete_options_ask_for_the_rest(client, llm):
+    session = start(client)
+    client.put(f"/api/sessions/{session}/profile", json={**OPTIONS, "budget_egp": None})
+    llm.inner = RecordedLLM([])
+    response = client.post(f"/api/sessions/{session}/recommendation")
+    answer = json.loads(response.text.splitlines()[-1])["answer"]
+    assert answer["kind"] == "question" and "budget" in answer["text"]
+
+
 def test_second_message_waits_for_the_first(client):
     session_id = start(client)
     session = client.app.state.sessions.get(session_id)
