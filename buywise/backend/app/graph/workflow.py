@@ -96,6 +96,13 @@ def needs_text(profile: UserProfile) -> str:
     )
 
 
+def fallback_terms(profile: UserProfile) -> list[str]:
+    """What to look up when the plan names nothing, so documents are always searched."""
+    criteria = [c for c in profile.priorities or DEFAULT_PRIORITIES if c != "price"]
+    # Prices come from the catalog. Upgrades are only described in the documents.
+    return [*(CRITERION_NAMES[c] for c in criteria[:3]), "memory slots"]
+
+
 def missing_question(plan: Plan, profile: UserProfile) -> str | None:
     """One question for what the request lacks, or None."""
     if plan.intent == "recommend":
@@ -161,8 +168,7 @@ class Workflow:
     def recommend(self, profile: UserProfile) -> Answer:
         """Handle needs that are already structured, so no orchestrator call is needed."""
         self.steps = []
-        terms = [CRITERION_NAMES[c] for c in profile.priorities]
-        plan = Plan(intent="recommend", category="laptop", search_terms=terms)
+        plan = Plan(intent="recommend", category="laptop")
         self._step("Orchestrator", "Used your chosen options", needs_text(profile).split("\n"))
         try:
             question = missing_question(plan, profile)
@@ -300,7 +306,8 @@ class Workflow:
             f"Checked {len(self.laptops)} laptops and kept {len(candidates)}",
             [f"{self.names[c.laptop.variant_id]}: {self._status_line(c)}" for c in candidates],
         )
-        self._search(builder, plan.search_terms, laptops)
+        terms = [t for t in plan.search_terms if t.strip()] or fallback_terms(profile)
+        self._search(builder, terms, laptops)
         pack = builder.pack
         needs = needs_text(profile)
 
