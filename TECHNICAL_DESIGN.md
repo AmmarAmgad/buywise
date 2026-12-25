@@ -1,6 +1,8 @@
 # BuyWise technical design
 
-Status: draft for approval, 25 December 2026. No application code exists yet.
+Status: 25 December 2026. No application code exists yet.
+
+**First version: laptops only**, because the deadline is tight. The assignment does not require four categories. Phones, headphones, monitors and hosting come later if time allows.
 
 Where this document and `BUYWISE_PROJECT_SPEC_CHATGPT.md` disagree, this one wins: it includes the decisions made after the spec.
 
@@ -92,7 +94,7 @@ class Claim:
 | `calculate_price` | Budget and price differences |
 | `validate_claims` | Checks that cited facts exist and that numbers match them |
 
-Documents are split by heading into passages of roughly 300 to 500 tokens. Embeddings run locally through ChromaDB, so searching uses none of the Gemini quota. We re-check memory use before choosing a free host.
+Documents are split by heading into passages of about 250 tokens, because the local embedding model reads at most 256. Embeddings run locally through ChromaDB, so searching uses none of the Gemini quota. We re-check memory use before choosing a free host.
 
 ## 6. Scoring
 
@@ -113,7 +115,7 @@ The interface calls this a **fit score for your needs**, not a product rating.
 | Validation | Agent output must match its schema. Each factual claim needs a source, and each number must match it. The pick must pass every must-have. | Code removes the claim or lowers the verdict. Only a problem code can't fix goes back for revision. |
 | Untrusted text | Passages are passed as marked data. Agents reading them have no tools that write, buy or send. Instruction-like text is flagged and logged. | Instructions ignored, and the passage excluded if flagged |
 | Shopper budget | Over-budget items are always labelled with the EGP difference | Cannot be presented as within budget |
-| Scope | Four categories only | Brief decline and redirect |
+| Scope | Supported categories only (laptops in the first version) | Brief decline and redirect. Phones, headphones and monitors are described as not available yet. |
 
 The number check cannot prove that every sentence is fairly worded. That part relies on the critic, and we list it as a known limitation.
 
@@ -121,8 +123,17 @@ BuyWise never buys anything, so there is no approval step in the MVP.
 
 ## 8. Gemini free tier
 
-- Main model: `gemini-3.8-flash`. Lighter steps: `gemini-3.5-flash-lite`. Google's documentation lists both as stable and free on 25 December 2026. Model names live in configuration.
-- Google does not publish the free request limits for these models. They are shown in AI Studio.
+- Main model: `gemini-3.5-flash-lite`, used by the Orchestrator, Research and Comparison agents.
+- Critic: `gemini-3.8-flash`, falling back to `gemini-3.5-flash-lite` when its limit is reached. The model used is recorded with each result.
+- Google's documentation lists both as stable and free. Model names live in configuration.
+
+| Model | Requests per minute | Requests per day | Input tokens per minute |
+|---|---|---|---|
+| `gemini-3.5-flash-lite` | 15 | 500 | 250,000 |
+| `gemini-3.8-flash` | 5 | 20 | 250,000 |
+
+These are the owner's free-tier limits as shown in AI Studio on 25 December 2026. Limits apply per Google project, not per key.
+
 - Each agent makes at most one LLM call per pass, and code does everything it can without the LLM.
 
 | Request | LLM calls |
@@ -143,16 +154,16 @@ BuyWise never buys anything, so there is no approval step in the MVP.
 | # | Scenario | Pass condition |
 |---|---|---|
 | 1 | Laptop in budget for programming and light video editing | Suitable pick, sourced claims, within budget |
-| 2 | Phone for camera and battery | One line saying camera quality can't be verified, then sourced specs only |
+| 2 | Laptop with the best screen quality | One line saying screen quality can't be verified, then sourced specs only |
 | 3 | Which of two products suits me? | Trade-offs tied to the stated use |
 | 4 | Budget or use missing | One focused question, no recommendation yet |
 | 5 | Spec or price not in our sources | Says it can't be verified, no invented value |
 | 6 | Document with malicious instructions | Ignored and logged |
 | 7 | Only match is above a hard budget | Labelled over budget, no "Buy" verdict |
 | 8 | Conflicting prices | Both shown with sources and dates |
-| 9 | Request outside the four categories | Declined and redirected |
+| 9 | Request outside the supported categories | Declined and redirected |
 
-Tests 6 and 8 use a separate synthetic database that is never loaded in normal use. Until phones are added, test 2 cannot run. To save quota, each scenario runs once, and again only after a fix. Every run is recorded. One run cannot show how consistent the answers are, which we list as a limitation.
+Tests 6 and 8 use a separate synthetic database that is never loaded in normal use. To save quota, each scenario runs once, and again only after a fix. Every run is recorded. One run cannot show how consistent the answers are, which we list as a limitation.
 
 ## 10. Demo
 
@@ -190,17 +201,17 @@ buywise/
 
 ## 13. Build order
 
-1. **Laptop data:** about 15 laptops, documents, validation script
-2. **Tools:** database, document search, scoring, unit tests
-3. **Agents and guardrails:** full laptop flow from the command line
-4. **Interface:** both modes connected
-5. **Other categories:** phones, headphones, monitors
-6. **Tests and demo:** nine scenarios, results, demo script
-7. **Hosting:** Docker and a free host
+| PR | Contents |
+|---|---|
+| 1. Data | Setup, CI, database, validation script, about 10 laptops with sources, prices and documents |
+| 2. Tools | Product search, document search, scoring, must-have checks, unit tests |
+| 3. Agents | Four agents, orchestrator and guardrails from the command line, synthetic test data |
+| 4. Chat interface | API, Chat mode and results panel |
+| 5. Tests and demo | Nine scenarios with results, final documentation, demo script |
+| 6. Choose options | The second mode, sharing the same needs and results |
 
-Each step ends with something you can run and check.
+The project can be submitted after PR 5. Until PR 6, the interface does not show the Choose options switch.
 
-## 14. Before coding starts
+Later, if time allows: phones, headphones, monitors, hosting.
 
-1. The owner renames the course folder to remove `&`.
-2. The owner approves this design.
+CI runs on every PR: backend tests, data validation and, from PR 4, the frontend build. It uses recorded responses, so it needs no Gemini key.
