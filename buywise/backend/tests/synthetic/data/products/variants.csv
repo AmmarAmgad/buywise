@@ -1,0 +1,4 @@
+variant_id,product_id,name
+alpha,testa-alpha,"Core T5-1000, 16 GB, 512 GB"
+beta,testa-beta,"Core T5-1000, 16 GB, 512 GB"
+gamma,testa-gamma,"Core T7-2000, 32 GB, 1 TB"

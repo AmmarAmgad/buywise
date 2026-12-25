@@ -9,7 +9,7 @@ A multi-agent shopping advisor for laptops sold in Egypt. It recommends a laptop
 
 ## Status
 
-Built in the order given in section 13 of the design. The data foundation is ready. There is no app to run yet.
+Built in the order given in section 13 of the design. The four agents work from the command line. The web interface comes next.
 
 ## Check the data and run the tests
 
@@ -23,3 +23,13 @@ $env:PYTHONPATH = "backend"
 .venv\Scripts\python -m app.data.catalog
 .venv\Scripts\python -m pytest
 ```
+
+## Ask a question from the command line
+
+Copy `.env.example` to `.env`, add your Gemini key, and run this from the `buywise` folder:
+
+```powershell
+.venv\Scripts\python -m app.cli "I need a laptop for programming. My budget is 45,000 EGP."
+```
+
+The first run downloads an 80 MB language model for searching the documents.

@@ -1,0 +1,19 @@
+variant_id,attribute,value,unit,source_id,quote
+alpha,cpu,Testa Core T5-1000,,alpha-sheet,Processor: Testa Core T5-1000
+alpha,cpu_speed,120.0,samples/min,alpha-sheet,Processor speed: 120.0 samples per minute
+alpha,memory_gb,16,GB,alpha-sheet,Memory: 16 GB
+alpha,storage_gb,512,GB,alpha-sheet,Storage: 512 GB
+alpha,weight_kg,1.40,kg,alpha-sheet,Weight: 1.40 kg
+alpha,battery_wh,60,Wh,alpha-sheet,Battery: 60 Wh
+beta,cpu,Testa Core T5-1000,,beta-sheet,Processor: Testa Core T5-1000
+beta,cpu_speed,120.0,samples/min,beta-sheet,Processor speed: 120.0 samples per minute
+beta,memory_gb,16,GB,beta-sheet,Memory: 16 GB
+beta,storage_gb,512,GB,beta-sheet,Storage: 512 GB
+beta,weight_kg,1.70,kg,beta-sheet,Weight: 1.70 kg
+beta,battery_wh,50,Wh,beta-sheet,Battery: 50 Wh
+gamma,cpu,Testa Core T7-2000,,gamma-sheet,Processor: Testa Core T7-2000
+gamma,cpu_speed,200.0,samples/min,gamma-sheet,Processor speed: 200.0 samples per minute
+gamma,memory_gb,32,GB,gamma-sheet,Memory: 32 GB
+gamma,storage_gb,1024,GB,gamma-sheet,Storage: 1024 GB
+gamma,weight_kg,1.90,kg,gamma-sheet,Weight: 1.90 kg
+gamma,battery_wh,75,Wh,gamma-sheet,Battery: 75 Wh
