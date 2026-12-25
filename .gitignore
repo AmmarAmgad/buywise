@@ -26,3 +26,9 @@ chroma/
 .claude/settings.local.json
 Thumbs.db
 .DS_Store
+
+# Left behind if a database build is interrupted
+buywise/data/*.tmp
+
+# Browser checks
+.playwright-mcp/

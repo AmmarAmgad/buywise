@@ -8,7 +8,7 @@ Collected on 25 December 2026. `python -m app.data.catalog` checks every value: 
 |---|---|---|
 | Lenovo PSREF, ASUS tech specs | Weight, battery, screen | Public spec sheets |
 | 2B, EgyptLaptop | Price, stock, warranty length, configuration | Public product pages allowed by robots.txt, read once each at low volume |
-| Blender Open Data | Processor speed | Creative Commons 0 |
+| Blender Open Data | Processor speed, from the [full data file](https://opendata.blender.org/snapshots/opendata-latest.zip) (about 100 MB) | Creative Commons 0 |
 
 - 2B's terms do not allow commercial use. This is coursework.
 - We found no terms of use on EgyptLaptop's site.

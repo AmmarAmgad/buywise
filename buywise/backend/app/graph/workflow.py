@@ -135,11 +135,19 @@ class Workflow:
         self.names = EvidenceBuilder(self.laptops).names
         self.on_step = on_step
         self.steps: list[Step] = []
+        self.recommended: str | None = None
 
     # Entry points
 
-    def answer(self, message: str, history: list[tuple[str, str]], profile: UserProfile) -> Answer:
-        """Handle one chat message."""
+    def answer(
+        self,
+        message: str,
+        history: list[tuple[str, str]],
+        profile: UserProfile,
+        recommended: str | None = None,
+    ) -> Answer:
+        """Handle one chat message. `recommended` is the laptop we last said to buy."""
+        self.recommended = recommended
         self.steps = []
         try:
             plan, profile, reply = run_orchestrator(
@@ -208,6 +216,13 @@ class Workflow:
 
     def _fact(self, plan: Plan, profile: UserProfile, history: list[tuple[str, str]]) -> Answer:
         laptops = [x for x in self.laptops if x.variant_id in plan.laptop_ids] or self.laptops
+        named = laptops if plan.laptop_ids else []
+        recommended = ""
+        if plan.asks_why and self.recommended:
+            # Explaining a choice needs the facts of both laptops.
+            recommended = self.names[self.recommended]
+            wanted = {*plan.laptop_ids, self.recommended}
+            laptops = [x for x in self.laptops if x.variant_id in wanted]
         builder = EvidenceBuilder(self.laptops)
         for laptop in laptops:
             builder.add_laptop(laptop)
@@ -215,11 +230,12 @@ class Workflow:
             # Lets a question such as "why not this one?" use the checks and scores.
             candidates = [assess(x, profile) for x in laptops]
             builder.add_assessment(candidates, score_products(candidates, profile), profile)
-        named = laptops if plan.laptop_ids else []
         self._search(builder, [plan.question, *plan.search_terms], named)
         pack = builder.pack
         earlier = "\n".join(f"{role}: {text}" for role, text in history[-4:])
-        output, reply = run_fact_answer(self.llm, plan.question, earlier, pack, laptops, self.names)
+        output, reply = run_fact_answer(
+            self.llm, plan.question, earlier, pack, laptops, self.names, recommended
+        )
         self._step(
             "Research",
             "Found an answer in the sources" if output.answered else "Found no answer",

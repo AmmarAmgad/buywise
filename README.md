@@ -7,9 +7,19 @@ A multi-agent shopping advisor for laptops sold in Egypt. It recommends a laptop
 - [Original specification](BUYWISE_PROJECT_SPEC_CHATGPT.md): replaced by the technical design where they differ
 - [Data notes](buywise/docs/data-notes.md): sources, missing values and when prices expire
 
-## Status
+## Run it on Windows
 
-Built in the order given in section 13 of the design. The four agents work from the command line. The web interface comes next.
+You need Python 3.11, Node 20 or newer, and a free Gemini API key.
+
+1. Copy `.env.example` to `.env` and add your key as `GEMINI_API_KEY`.
+2. Double-click `buywise\start.bat`, or run it in PowerShell:
+
+```powershell
+cd buywise
+.\start.bat
+```
+
+The app opens at http://127.0.0.1:8000. The first start installs the packages and downloads an 80 MB language model for searching the documents, so it needs internet and takes a few minutes. Press Ctrl+C to stop.
 
 ## Check the data and run the tests
 
@@ -26,10 +36,9 @@ $env:PYTHONPATH = "backend"
 
 ## Ask a question from the command line
 
-Copy `.env.example` to `.env`, add your Gemini key, and run this from the `buywise` folder:
+After the setup above, run this from the `buywise` folder:
 
 ```powershell
+$env:PYTHONPATH = "backend"
 .venv\Scripts\python -m app.cli "I need a laptop for programming. My budget is 45,000 EGP."
 ```
-
-The first run downloads an 80 MB language model for searching the documents.

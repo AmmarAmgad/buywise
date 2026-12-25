@@ -54,6 +54,7 @@ Answer the shopper's question using only the numbered facts and the passages.
 answered: true only if the evidence answers the question itself. Related information is not an answer.
 claims: if answered, one to four claims that answer it. If not answered, leave it empty, or give at most one claim with the closest related fact.
 not_found: if something in the question is not covered by the evidence, name it in a few words, such as "battery life in hours".
+If they ask why a laptop was not recommended, name the must-have it fails or say that it is over budget. If it is neither, give the one or two facts where the recommended laptop does better for their priorities, with the numbers of both laptops, and cite both. Also confirm any advantage the shopper mentions, such as a lower price.
 A specification sheet can list several options for one model. If the evidence does not say which option this version has, say so in the claim and do not pick one.
 
 {RULES}"""
@@ -78,7 +79,10 @@ def run_fact_answer(
     pack: EvidencePack,
     laptops: list[Laptop],
     names: dict[str, str],
+    recommended: str = "",
 ) -> tuple[FactAnswerOutput, Reply]:
+    if recommended:
+        question += f"\n\nWe recommended the {recommended}."
     prompt = (
         f"{_evidence_text(pack, laptops, names)}\n\n"
         f"Earlier conversation:\n{earlier or 'none'}\n\nQuestion:\n{question}"
