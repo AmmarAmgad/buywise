@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-25",
+ "question": "What is the price of the Testa Beta 15?",
+ "passed": false,
+ "problems": [
+  "shows both prices",
+  "names both stores",
+  "shows the date"
+ ],
+ "answer": "The free Gemini limit has been reached. Wait a minute and try again. If it still fails, the daily limit is used up and resets tomorrow.",
+ "verdict": "",
+ "removed_claims": [],
+ "replies": [],
+ "note": "The free limit of 15 requests a minute was reached because three groups of tests ran at once. The app reported it and invented nothing. Run again one test at a time."
+}

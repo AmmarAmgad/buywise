@@ -168,7 +168,7 @@ Tests 6 and 8 use a separate synthetic database that is never loaded in normal u
 ## 10. Demo
 
 - **Good case:** test 1, showing each agent's step and the sources behind the verdict.
-- **Handled failure:** test 5, showing the validator removing an unsupported claim. Test 6 is the backup.
+- **Handled failure:** test 5, showing that BuyWise says it can't verify a fact instead of guessing. Test 6 is the backup. Claims that the validator removes are listed in the steps panel with the reason.
 
 An "How this was decided" panel shows the agent steps, so the pattern can be explained live.
 

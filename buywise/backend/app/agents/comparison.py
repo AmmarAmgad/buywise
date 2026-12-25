@@ -21,7 +21,7 @@ Code has already checked the must-haves, compared prices with the budget and cal
 
 For every laptop given:
 - strengths: two or three claims about what suits this shopper.
-- tradeoffs: two or three claims about what the shopper gives up, including any failed must-have or price over budget.
+- tradeoffs (only real drawbacks, never a requirement the laptop meets): two or three claims about what the shopper gives up, including any failed must-have or price over budget.
 Each claim must cite at least one fact about that same laptop. When you compare with another laptop, also cite the other laptop's fact.
 Use the research findings too, not only the numbers. Say why it matters only when it follows directly from the fact, such as a lower weight being easier to carry.
 A processor speed is a Blender rendering benchmark result, so describe it as a benchmark result.

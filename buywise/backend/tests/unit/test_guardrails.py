@@ -2,7 +2,8 @@ import pytest
 from app.graph.evidence import EvidenceBuilder
 from app.guardrails.untrusted import as_data, looks_like_instructions, screen_passages
 from app.guardrails.verdict import check_verdict
-from app.models import Passage, Rule, UserProfile
+from app.models import Claim, Passage, Rule, UserProfile
+from app.tools.claims import validate_claims
 from app.tools.products import assess
 from app.tools.scoring import score_products
 
@@ -59,6 +60,24 @@ def pack_for(by_id, ids, **needs):
 
 
 HP, SLIM, ZEN = "fd0082ne-i5-16-512", "slim3-15irh10-i5-16-512", "ux3405ca-u7-16-512"
+
+
+def test_budget_difference_must_go_with_the_price_it_came_from(by_id):
+    # Found in the first live run of scenario 2.
+    hp = "fd1052ne-u7-16-512"
+    pack = pack_for(by_id, [hp], budget_egp=50_000)
+    offers = {o.store: o.fact_id for o in by_id[hp].offers}
+    wrong = Claim(
+        text="It costs 54,999 EGP at 2B, which is 999 EGP over the budget.",
+        fact_ids=[offers["2B"], "B1"],
+    )
+    right = Claim(
+        text="It costs 50,999 EGP at EgyptLaptop, which is 999 EGP over the budget.",
+        fact_ids=[offers["EgyptLaptop"], "B1"],
+    )
+    result = validate_claims([wrong, right], pack.facts, [by_id[hp].name], hp)
+    assert result.kept == [right]
+    assert result.removed[0].reason == "the calculation used a different store's price"
 
 
 def test_good_verdict_is_kept(by_id):

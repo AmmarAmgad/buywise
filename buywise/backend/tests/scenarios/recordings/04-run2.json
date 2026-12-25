@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-25",
+ "question": "I need a laptop for university.",
+ "passed": true,
+ "problems": [],
+ "answer": "What is your budget in EGP?",
+ "verdict": "",
+ "removed_claims": [],
+ "replies": [
+  {
+   "role": "orchestrator",
+   "model": "gemini-3.5-flash-lite",
+   "reply": {
+    "intent": "recommend",
+    "requested_category": "laptop",
+    "budget_egp": null,
+    "budget_flexible": false,
+    "budget_max_egp": null,
+    "uses": [
+     "university"
+    ],
+    "must_haves": [],
+    "priorities": [
+     {
+      "criterion": "weight",
+      "importance": "medium"
+     },
+     {
+      "criterion": "battery",
+      "importance": "medium"
+     },
+     {
+      "criterion": "speed",
+      "importance": "medium"
+     }
+    ],
+    "avoid": [],
+    "laptop_ids": [],
+    "unknown_products": [],
+    "unverifiable_wishes": [],
+    "asks_why": false,
+    "question": "",
+    "search_terms": []
+   }
+  }
+ ]
+}

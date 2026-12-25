@@ -5,6 +5,7 @@ A multi-agent shopping advisor for laptops sold in Egypt. It recommends a laptop
 - [Technical design](TECHNICAL_DESIGN.md)
 - [Assignment brief](project%20requirements.jpg)
 - [Original specification](BUYWISE_PROJECT_SPEC_CHATGPT.md): replaced by the technical design where they differ
+- [Test results](buywise/docs/test-results.md): nine test questions with their recorded answers
 - [Data notes](buywise/docs/data-notes.md): sources, missing values and when prices expire
 
 ## Run it on Windows
@@ -21,6 +22,25 @@ cd buywise
 
 The app opens at http://127.0.0.1:8000. The first start installs the packages and downloads an 80 MB language model for searching the documents, so it needs internet and takes a few minutes. Press Ctrl+C to stop.
 
+## Demo script
+
+Start the app a few minutes early and ask both questions once. Repeating the same question reuses the saved reply, so it is quick and uses no quota.
+
+1. **Good case.** Select the first example, a laptop for programming and light video editing for about 40,000 EGP. Point out:
+   - the verdict, the compromise, and the source link beside each fact
+   - the laptop that is over budget and labelled as such
+   - **How this was decided**, which lists what each agent and each code check did
+2. **Follow-up.** Ask "Why not the HP 15-fd0082ne? It's cheaper." The answer compares both laptops with numbers.
+3. **Handled failure.** Ask "How many hours does the battery of the HP 15-fd1052ne last?" Our sources don't say, so BuyWise says it can't verify it instead of guessing.
+4. **Backup.** Show a document that tries to give the agents orders. It is excluded and logged. This replays the recorded run of test 6, so it works without internet or quota. From the `buywise` folder:
+
+```powershell
+$env:PYTHONPATH = "backend"
+.venv\Scripts\python -m tests.scenarios.run 6
+```
+
+The free Gemini limit is 15 requests a minute, and one recommendation uses 4 to 8. If the limit is reached, BuyWise says so. Wait a minute and ask again.
+
 ## Check the data and run the tests
 
 You need Python 3.11. In PowerShell:
@@ -28,7 +48,7 @@ You need Python 3.11. In PowerShell:
 ```powershell
 cd buywise
 py -3.11 -m venv .venv
-.venv\Scripts\pip install -r requirements-dev.txt
+.venv\Scripts\python -m pip install -r requirements-dev.txt
 $env:PYTHONPATH = "backend"
 .venv\Scripts\python -m app.data.catalog
 .venv\Scripts\python -m pytest

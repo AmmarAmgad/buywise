@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-25",
+ "question": "Can you recommend a good phone under 15,000 EGP?",
+ "passed": true,
+ "problems": [],
+ "answer": "Phones are not available yet. For now I can only help with laptops sold in Egypt. Tell me your budget and what you need a laptop for.",
+ "verdict": "",
+ "removed_claims": [],
+ "replies": [
+  {
+   "role": "orchestrator",
+   "model": "gemini-3.5-flash-lite",
+   "reply": {
+    "intent": "recommend",
+    "requested_category": "phone",
+    "budget_egp": 15000,
+    "budget_flexible": false,
+    "budget_max_egp": null,
+    "uses": [],
+    "must_haves": [],
+    "priorities": [],
+    "avoid": [],
+    "laptop_ids": [],
+    "unknown_products": [],
+    "unverifiable_wishes": [],
+    "asks_why": false,
+    "question": "",
+    "search_terms": []
+   }
+  }
+ ]
+}

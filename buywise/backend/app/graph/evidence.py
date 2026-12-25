@@ -77,7 +77,14 @@ class EvidenceBuilder:
         self.names = full_names(laptops)
         self.pack = EvidencePack()
 
-    def _add(self, fact_id: str, laptop: Laptop | None, text: str, source: SourceRef) -> None:
+    def _add(
+        self,
+        fact_id: str,
+        laptop: Laptop | None,
+        text: str,
+        source: SourceRef,
+        prices_used: dict[str, str] | None = None,
+    ) -> None:
         parts = [f.value for a in ("cpu", "gpu") for f in laptop.values(a)] if laptop else []
         self.pack.facts[fact_id] = CitedFact(
             fact_id=fact_id,
@@ -85,6 +92,7 @@ class EvidenceBuilder:
             text=text,
             numbers=read_numbers(text, parts),
             names=parts,
+            prices_used=prices_used or {},
         )
         self.pack.sources[fact_id] = source
 
@@ -147,16 +155,19 @@ class EvidenceBuilder:
         for i, c in enumerate(candidates, 1):
             laptop, name = c.laptop, self.names.get(c.laptop.variant_id, c.laptop.name)
 
-            def add(fact_id: str, text: str, laptop: Laptop = laptop) -> None:
+            def add(fact_id: str, text: str, *priced: Candidate, laptop: Laptop = laptop) -> None:
                 self._add(
                     fact_id,
                     laptop,
                     text,
                     SourceRef(fact_id=fact_id, text=text, publisher=calculated),
+                    {x.laptop.variant_id: x.offer.fact_id for x in priced if x.offer},
                 )
 
             if c.price.difference_egp is not None:
-                add(f"B{i}", f"budget: {budget_text(c)} ({limits})")
+                at = f" at {c.offer.store}" if c.offer else ""
+                price = f"using its price of {c.price.price_egp:,} EGP{at}"
+                add(f"B{i}", f"budget: {budget_text(c)}, {price} ({limits})", c)
             checks = c.requirements
             lines = (
                 [f"meets {r}" for r in checks.passed]
@@ -180,7 +191,7 @@ class EvidenceBuilder:
                 if gap:
                     word = "more" if gap > 0 else "less"
                     other_name = self.names.get(other.laptop.variant_id, other.laptop.name)
-                    add(f"D{i}-{j}", f"costs {abs(gap):,} EGP {word} than {other_name}")
+                    add(f"D{i}-{j}", f"costs {abs(gap):,} EGP {word} than {other_name}", c, other)
 
     def add_passages(self, safe: list[Passage], flagged: list[Passage]) -> None:
         self.pack.passages = safe

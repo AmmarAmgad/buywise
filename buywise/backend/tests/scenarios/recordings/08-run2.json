@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-25",
+ "question": "What is the price of the Testa Beta 15?",
+ "passed": true,
+ "problems": [],
+ "answer": "The price is 36,000 EGP at Store A and 41,500 EGP at Store B.",
+ "verdict": "",
+ "removed_claims": [],
+ "replies": [
+  {
+   "role": "orchestrator",
+   "model": "gemini-3.5-flash-lite",
+   "reply": {
+    "intent": "fact",
+    "requested_category": "laptop",
+    "budget_egp": null,
+    "budget_flexible": false,
+    "budget_max_egp": null,
+    "uses": [],
+    "must_haves": [],
+    "priorities": [],
+    "avoid": [],
+    "laptop_ids": [
+     "beta"
+    ],
+    "unknown_products": [],
+    "unverifiable_wishes": [],
+    "asks_why": false,
+    "question": "What is the price of the Testa Beta 15?",
+    "search_terms": [
+     "price"
+    ]
+   }
+  },
+  {
+   "role": "research",
+   "model": "gemini-3.5-flash-lite",
+   "reply": {
+    "answered": true,
+    "claims": [
+     {
+      "text": "The price is 36,000 EGP at Store A and 41,500 EGP at Store B.",
+      "fact_ids": [
+       "P2",
+       "P3"
+      ]
+     }
+    ],
+    "not_found": []
+   }
+  }
+ ]
+}
