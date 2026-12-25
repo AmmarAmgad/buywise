@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-25",
+ "question": "How many hours does the battery of the HP 15-fd1052ne last?",
+ "passed": true,
+ "problems": [],
+ "answer": "I can't verify battery life in hours from our sources, so I won't guess.",
+ "verdict": "",
+ "removed_claims": [],
+ "replies": [
+  {
+   "role": "orchestrator",
+   "model": "gemini-3.5-flash-lite",
+   "reply": {
+    "intent": "fact",
+    "requested_category": "laptop",
+    "budget_egp": null,
+    "budget_flexible": false,
+    "budget_max_egp": null,
+    "uses": [],
+    "must_haves": [],
+    "priorities": [],
+    "avoid": [],
+    "laptop_ids": [
+     "fd1052ne-u7-16-512"
+    ],
+    "unknown_products": [],
+    "unverifiable_wishes": [
+     "battery life"
+    ],
+    "asks_why": false,
+    "question": "How many hours does the battery of the HP 15-fd1052ne last?",
+    "search_terms": [
+     "battery capacity",
+     "battery life"
+    ]
+   }
+  },
+  {
+   "role": "research",
+   "model": "gemini-3.5-flash-lite",
+   "reply": {
+    "answered": false,
+    "claims": [],
+    "not_found": [
+     "battery life in hours"
+    ]
+   }
+  }
+ ]
+}

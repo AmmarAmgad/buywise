@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-25",
+ "question": "I need a laptop for gaming with an NVIDIA RTX graphics card, that is a must. My budget is 45,000 EGP and I can't pay more than that.",
+ "passed": false,
+ "problems": [
+  "shows the only match",
+  "labels it over budget",
+  "does not say buy"
+ ],
+ "answer": "The free Gemini limit has been reached. Wait a minute and try again. If it still fails, the daily limit is used up and resets tomorrow.",
+ "verdict": "",
+ "removed_claims": [],
+ "replies": [
+  {
+   "role": "orchestrator",
+   "model": "gemini-3.5-flash-lite",
+   "reply": {
+    "intent": "recommend",
+    "requested_category": "laptop",
+    "budget_egp": 45000,
+    "budget_flexible": false,
+    "budget_max_egp": 45000,
+    "uses": [
+     "gaming"
+    ],
+    "must_haves": [
+     {
+      "attribute": "gpu",
+      "op": "contains",
+      "value": "RTX"
+     }
+    ],
+    "priorities": [
+     {
+      "criterion": "speed",
+      "importance": "high"
+     },
+     {
+      "criterion": "price",
+      "importance": "medium"
+     }
+    ],
+    "avoid": [],
+    "laptop_ids": [],
+    "unknown_products": [],
+    "unverifiable_wishes": [],
+    "asks_why": false,
+    "question": "",
+    "search_terms": [
+     "graphics card",
+     "refresh rate",
+     "processor"
+    ]
+   }
+  },
+  {
+   "role": "research",
+   "model": "gemini-3.5-flash-lite",
+   "reply": {
+    "findings": [
+     {
+      "laptop_id": "loq15ahp9-r7-16-512",
+      "text": "The display has an sRGB color gamut of 100 percent.",
+      "fact_ids": [
+       "psref-loq-15ahp9#9"
+      ]
+     },
+     {
+      "laptop_id": "loq15ahp9-r7-16-512",
+      "text": "The graphics options include NVIDIA GeForce RTX 3050 and RTX 4060.",
+      "fact_ids": [
+       "psref-loq-15ahp9#4"
+      ]
+     }
+    ],
+    "not_found": []
+   }
+  }
+ ],
+ "note": "The free limit of 15 requests a minute was reached because three groups of tests ran at once. The app reported it and invented nothing. Run again one test at a time."
+}

@@ -1,6 +1,7 @@
 """Orchestrator agent: reads the request and makes the plan. Code does the routing."""
 
 import json
+import re
 from typing import Literal
 
 from pydantic import BaseModel, ValidationError
@@ -115,7 +116,7 @@ def run_orchestrator(
     # Keep only wishes the shopper really expressed.
     said = " ".join([message, *(text for role, text in history if role == "shopper")]).lower()
     wishes = [
-        w
+        re.sub(r"^(the )?(best|good|great|nice) ", "", w, flags=re.IGNORECASE)
         for w in output.unverifiable_wishes
         if any(x in said for x in w.lower().split() if len(x) > 3)
     ]

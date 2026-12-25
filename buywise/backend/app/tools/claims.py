@@ -41,6 +41,8 @@ class CitedFact(BaseModel):
     numbers: list[tuple[float, str]] = []
     # Part names of the laptop this fact is about. Their digits are not measurements.
     names: list[str] = []
+    # For a calculation: the price it used for each laptop, as variant id to fact id.
+    prices_used: dict[str, str] = {}
 
 
 # Qualities we cannot prove. Allowed only when the cited source uses the same words.
@@ -128,12 +130,19 @@ def validate_claims(
             for number, unit in read_numbers(claim.text, [*names, *parts])
             if not any(number == n and unit in ("", u) for n, u in allowed)
         ]
+        used = {v: p for fact in cited for v, p in fact.prices_used.items()}
+        mixed = any(
+            f.fact_id.startswith("P") and f.fact_id != used.get(f.variant_id, f.fact_id)
+            for f in cited
+        )
         if not claim.fact_ids:
             reason = "no source given"
         elif len(cited) != len(claim.fact_ids):
             reason = "cites a source that does not exist"
         elif about and not any(f.variant_id == about for f in cited):
             reason = "the source describes a different laptop"
+        elif mixed:
+            reason = "the calculation used a different store's price"
         elif opinion:
             reason = f"'{opinion}' can't be proven from the cited source"
         elif wrong:
