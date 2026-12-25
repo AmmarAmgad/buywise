@@ -5,6 +5,7 @@ import uuid
 from collections import OrderedDict
 from dataclasses import dataclass, field
 
+from app.graph.result import Answer
 from app.models import UserProfile
 
 MAX_SESSIONS = 200
@@ -19,6 +20,15 @@ class Session:
     recommended: str | None = None
     # Held while an answer is being prepared, so two requests can't mix.
     busy: threading.Lock = field(default_factory=threading.Lock)
+
+    def remember(self, message: str, answer: Answer) -> None:
+        """Keep what later messages build on. A failed request changes nothing."""
+        if answer.kind == "error":
+            return
+        self.profile = answer.profile
+        self.history += [("shopper", message), ("buywise", answer.text)]
+        if answer.decision:
+            self.recommended = next((c.variant_id for c in answer.columns if c.chosen), None)
 
 
 class SessionStore:

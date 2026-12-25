@@ -31,6 +31,18 @@ export function ruleText(rule: Rule): string {
   return sentence(`${name}: ${value}`);
 }
 
+/** The needs in one line, such as "Laptop, 40,000 EGP, flexible, Programming". */
+export function needsText(profile: Profile): string {
+  const parts = [
+    profile.category ?? "",
+    profile.budget_egp || profile.budget_max_egp ? budgetText(profile) : "",
+    ...profile.uses,
+    ...profile.must_haves.map(ruleText),
+    ...(Object.keys(profile.priorities) as Criterion[]).map((c) => CRITERIA[c]),
+  ];
+  return sentence(parts.filter(Boolean).join(", "));
+}
+
 export function sentence(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }

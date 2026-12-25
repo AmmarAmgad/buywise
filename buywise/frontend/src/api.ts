@@ -1,12 +1,12 @@
-import type { Answer, SessionInfo, Step } from "./types";
+import type { Answer, Profile, SessionInfo, Step } from "./types";
 
 const OFFLINE = "BuyWise is not running. Start it again, then reload this page.";
 
-async function request(url: string, body?: unknown): Promise<Response> {
+async function request(url: string, body?: unknown, method = "POST"): Promise<Response> {
   let response: Response;
   try {
     response = await fetch(url, {
-      method: "POST",
+      method,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body ?? {}),
     });
@@ -32,6 +32,16 @@ export async function sendMessage(
   onStep: (step: Step) => void,
 ): Promise<Answer> {
   return readAnswer(await request(`/api/sessions/${sessionId}/messages`, { text }), onStep);
+}
+
+/** Save the chosen needs, then ask for a recommendation. */
+export async function recommend(
+  sessionId: string,
+  profile: Profile,
+  onStep: (step: Step) => void,
+): Promise<Answer> {
+  await request(`/api/sessions/${sessionId}/profile`, profile, "PUT");
+  return readAnswer(await request(`/api/sessions/${sessionId}/recommendation`), onStep);
 }
 
 /** Read the reply: one JSON object per line, steps first and the answer last. */
