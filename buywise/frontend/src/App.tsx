@@ -126,9 +126,11 @@ export function App() {
           {busy ? (
             <p className="working" role="status">
               <span className="dot" aria-hidden="true" />
-              {steps.length
-                ? `${steps.at(-1)!.agent}: ${steps.at(-1)!.title}`
-                : "Checking laptops against your needs"}
+              <span key={steps.length} className="status">
+                {steps.length
+                  ? `${steps.at(-1)!.agent}: ${steps.at(-1)!.title}`
+                  : "Checking laptops against your needs"}
+              </span>
             </p>
           ) : problem || !recommendation ? (
             <section className="so-far" role="alert">

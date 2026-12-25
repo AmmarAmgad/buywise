@@ -70,6 +70,7 @@ export function OptionsForm({ initial, busy, onSubmit }: Props) {
   const [otherUse, setOtherUse] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
+  const [back, setBack] = useState(false);
 
   useEffect(() => {
     if (moved.current) heading.current?.focus();
@@ -81,6 +82,7 @@ export function OptionsForm({ initial, busy, onSubmit }: Props) {
 
   function go(to: number) {
     moved.current = true;
+    setBack(to < step);
     setStep(to);
   }
 
@@ -117,73 +119,75 @@ export function OptionsForm({ initial, busy, onSubmit }: Props) {
         ))}
       </ol>
       <form onSubmit={submit}>
-        <div>
-          <h1 ref={heading} tabIndex={-1}>
-            {TITLES[step][0]}
-          </h1>
-          <p className="muted">{TITLES[step][1]}</p>
-        </div>
-        {step === 0 && <Category />}
-        {step === 1 && (
-          <div className="stack">
-            <div className="field">
-              <label htmlFor="budget">Budget in EGP</label>
-              <input
-                id="budget"
-                type="number"
-                inputMode="numeric"
-                min={1}
-                max={10000000}
-                step={1}
-                required
-                value={budget ?? ""}
-                onChange={(e) =>
-                  change({ budget_egp: Number(e.target.value) || null, budget_max_egp: null })
-                }
-              />
-            </div>
-            <Choice
-              label="It can stretch by up to 10%"
-              checked={draft.budget_flexible}
-              onChange={(on) => change({ budget_flexible: on, budget_max_egp: null, budget_egp: budget })}
-            />
+        <div key={step} className={back ? "step back" : "step"}>
+          <div>
+            <h1 ref={heading} tabIndex={-1}>
+              {TITLES[step][0]}
+            </h1>
+            <p className="muted">{TITLES[step][1]}</p>
           </div>
-        )}
-        {step === 2 && (
-          <div className="stack">
-            <div className="choices">
-              {[...new Set([...USES, ...draft.uses])].map((use) => (
-                <Choice
-                  key={use}
-                  label={use}
-                  checked={draft.uses.includes(use)}
-                  onChange={(on) =>
-                    change({ uses: on ? [...draft.uses, use] : draft.uses.filter((u) => u !== use) })
+          {step === 0 && <Category />}
+          {step === 1 && (
+            <div className="stack">
+              <div className="field">
+                <label htmlFor="budget">Budget in EGP</label>
+                <input
+                  id="budget"
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  max={10000000}
+                  step={1}
+                  required
+                  value={budget ?? ""}
+                  onChange={(e) =>
+                    change({ budget_egp: Number(e.target.value) || null, budget_max_egp: null })
                   }
                 />
-              ))}
-            </div>
-            <div className="field">
-              <label htmlFor="other">Something else</label>
-              <input
-                id="other"
-                type="text"
-                maxLength={100}
-                value={otherUse}
-                onChange={(e) => setOtherUse(e.target.value)}
+              </div>
+              <Choice
+                label="It can stretch by up to 10%"
+                checked={draft.budget_flexible}
+                onChange={(on) => change({ budget_flexible: on, budget_max_egp: null, budget_egp: budget })}
               />
             </div>
-          </div>
-        )}
-        {step === 3 && (
-          <MustHaves rules={draft.must_haves} onChange={(must_haves) => change({ must_haves })} />
-        )}
-        {step === 4 && (
-          <Priorities
-            chosen={draft.priorities}
-            onChange={(priorities) => change({ priorities })}
-          />
-        )}
+          )}
+          {step === 2 && (
+            <div className="stack">
+              <div className="choices">
+                {[...new Set([...USES, ...draft.uses])].map((use) => (
+                  <Choice
+                    key={use}
+                    label={use}
+                    checked={draft.uses.includes(use)}
+                    onChange={(on) =>
+                      change({ uses: on ? [...draft.uses, use] : draft.uses.filter((u) => u !== use) })
+                    }
+                  />
+                ))}
+              </div>
+              <div className="field">
+                <label htmlFor="other">Something else</label>
+                <input
+                  id="other"
+                  type="text"
+                  maxLength={100}
+                  value={otherUse}
+                  onChange={(e) => setOtherUse(e.target.value)}
+                />
+              </div>
+            </div>
+          )}
+          {step === 3 && (
+            <MustHaves rules={draft.must_haves} onChange={(must_haves) => change({ must_haves })} />
+          )}
+          {step === 4 && (
+            <Priorities
+              chosen={draft.priorities}
+              onChange={(priorities) => change({ priorities })}
+            />
+          )}
+        </div>
         {step > 0 && (
           <section className="so-far">
             <h2>Your answers so far</h2>

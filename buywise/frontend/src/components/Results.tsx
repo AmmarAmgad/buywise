@@ -61,7 +61,8 @@ export function Recommendation({ answer }: { answer: Answer }) {
   const buying = decision.verdict === "buy" || decision.verdict === "buy_alternative";
   return (
     <>
-      <section className={buying ? "verdict" : "verdict caution"}>
+      {/* The keys make a new verdict or a new set of laptops animate in. */}
+      <section key={decision.headline} className={buying ? "verdict" : "verdict caution"}>
         <h1>{decision.headline}</h1>
         <ul>
           {decision.reasons.map((r) => (
@@ -80,7 +81,11 @@ export function Recommendation({ answer }: { answer: Answer }) {
           <p key={note}>{note}</p>
         ))}
       </section>
-      <ComparisonTable columns={columns} sources={sources} />
+      <ComparisonTable
+        key={columns.map((c) => c.variant_id).join()}
+        columns={columns}
+        sources={sources}
+      />
       {conflicts.length + gaps.length > 0 && (
         <section>
           <h2>Conflicts and missing information</h2>
