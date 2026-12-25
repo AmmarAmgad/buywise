@@ -82,6 +82,12 @@ def test_recommendation_uses_four_calls_and_labels_everything(run, db):
     assert over and all("over budget" in c.budget for c in over)
 
 
+def test_documents_are_searched_even_without_search_terms(run):
+    answer, _ = run(plan(search_terms=[]), RESEARCH, COMPARISON, critic())
+    search = next(s for s in answer.steps if s.title.startswith("Searched our documents"))
+    assert "documents: 0 passages" not in search.title
+
+
 def test_invented_claims_are_removed(run, db):
     weight = fact_id(db, HP, "weight_kg")
     answer, _ = run(
